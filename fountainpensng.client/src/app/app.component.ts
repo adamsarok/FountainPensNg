@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -30,9 +30,12 @@ import { MatIconRegistry } from '@angular/material/icon';
     styleUrl: './app.component.css'
 })
 export class AppComponent {
+  private matIconRegistry = inject(MatIconRegistry);
+  private domSanitizer = inject(DomSanitizer);
+
   title = 'fountainpensng.client';
 
-  constructor(private matIconRegistry: MatIconRegistry, private domSanitizer: DomSanitizer) {
+  constructor() {
     this.matIconRegistry.addSvgIcon(
       'angle-right',
       this.domSanitizer.bypassSecurityTrustResourceUrl('assets/icons/angle-right.svg')

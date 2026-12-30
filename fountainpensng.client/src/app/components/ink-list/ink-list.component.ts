@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit, signal } from '@angular/core';
+import { Component, NgZone, OnInit, signal, inject } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { InkForListDTO } from '../../../dtos/InkForListDTO';
 import { InkService } from '../../services/ink.service';
@@ -28,6 +28,13 @@ import { ColorFilterComponent, ColorFilterEvent } from '../color-filter/color-fi
   styleUrl: './ink-list.component.css'
 })
 export class InkListComponent implements OnInit {
+  private inkService = inject(InkService);
+  private router = inject(Router);
+  private comparer = inject(ComparerService);
+  private colorService = inject(ColorService);
+  private snackBar = inject(MatSnackBar);
+  private zone = inject(NgZone);
+
   displayedColumns: string[] = ['maker',
     'inkName',
     'color',
@@ -38,14 +45,6 @@ export class InkListComponent implements OnInit {
 
   dataSource = signal<InkForListDTO[]>([]);
   originalData: InkForListDTO[] = [];
-
-  constructor(private inkService: InkService,
-    private router: Router,
-    private comparer: ComparerService,
-    private colorService: ColorService,
-    private snackBar: MatSnackBar,
-    private zone: NgZone) {
-  }
 
   ngOnInit(): void {
     this.inkService.getInks().subscribe({

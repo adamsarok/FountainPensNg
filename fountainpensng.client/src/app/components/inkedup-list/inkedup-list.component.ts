@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { InkedupService } from '../../services/inkedup.service';
 import { MatTableModule } from '@angular/material/table';
 import { InkedUpForListDTO } from '../../../dtos/InkedUpDTO';
@@ -14,14 +14,13 @@ import { ComparerService } from '../../services/comparer.service';
   styleUrl: './inkedup-list.component.css'
 })
 export class InkedupListComponent implements OnInit {
+  private inkedUpService = inject(InkedupService);
+  private router = inject(Router);
+  private comparer = inject(ComparerService);
+
 
   displayedColumns: string[] = ['inkedAt', 'matchRating', 'ink', 'pen'];
   dataSource = signal<InkedUpForListDTO[]>([]);
-
-  constructor(private inkedUpService: InkedupService, private router: Router,
-    private comparer: ComparerService) {
-
-  }
 
   ngOnInit(): void {
     this.inkedUpService.getInkedUps().subscribe({

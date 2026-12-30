@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Paper } from '../../dtos/Paper';
 import { Observable } from 'rxjs';
@@ -7,8 +7,8 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class PaperService {
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) { }
 
   getPapers(): Observable<Paper[]> {
     return this.http.get<Paper[]>('/api/papers/');

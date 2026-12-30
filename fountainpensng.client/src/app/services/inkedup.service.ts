@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { InkedUpForListDTO, InkedUpUploadDTO } from '../../dtos/InkedUpDTO';
@@ -7,8 +7,8 @@ import { InkedUpForListDTO, InkedUpUploadDTO } from '../../dtos/InkedUpDTO';
   providedIn: 'root'
 })
 export class InkedupService {
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) { }
 
   getInkedUps(): Observable<InkedUpForListDTO[]> {
     return this.http.get<InkedUpForListDTO[]>('/api/inked-ups/');

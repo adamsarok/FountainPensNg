@@ -1,4 +1,4 @@
-import { Component, Input, NgZone, OnInit } from '@angular/core';
+import { Component, Input, NgZone, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
@@ -36,6 +36,13 @@ import { MatNativeDateModule } from '@angular/material/core';
     styleUrl: './inkedup.component.css'
 })
 export class InkedupComponent implements OnInit {
+  private inkedUpService = inject(InkedupService);
+  private fb = inject(FormBuilder);
+  private snackBar = inject(MatSnackBar);
+  private zone = inject(NgZone);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
   @Input()
   set id(id: number) {
     if (id) this.inkedUp$ = this.inkedUpService.getInkedUp(id);
@@ -65,16 +72,6 @@ export class InkedupComponent implements OnInit {
     isCurrent: false,
     comment: '',
   };
-
-  constructor(private inkedUpService: InkedupService,
-    private fb: FormBuilder,
-    private snackBar: MatSnackBar,
-    private zone: NgZone,
-    private route: ActivatedRoute,
-    private router: Router
-  ) {
-
-  }
   ngOnInit(): void {
     this.route.data.subscribe(data => {
       this.inks = data['inks'];

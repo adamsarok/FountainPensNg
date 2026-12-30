@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { FountainPen } from '../../dtos/FountainPen';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PenService {
-  constructor(private http: HttpClient) { }
+  private http = inject(HttpClient);
+
 
   getPens() {
     return this.http.get<FountainPen[]>('/api/fountain-pens/');

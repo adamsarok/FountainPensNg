@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -6,8 +6,8 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ColorService {
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) { }
 
   getCieLchDistance(colorHex: string): Observable<number> {
     const params = new HttpParams()

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, NgZone, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, NgZone, OnInit, Output, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatSliderModule } from '@angular/material/slider';
@@ -23,16 +23,15 @@ export interface ColorFilterEvent {
   styleUrl: './color-filter.component.css'
 })
 export class ColorFilterComponent  {
+  private colorService = inject(ColorService);
+  private snackBar = inject(MatSnackBar);
+  private zone = inject(NgZone);
+
   @Output() applyFilterEvent = new EventEmitter<ColorFilterEvent>();
   @Output() clearFilterEvent = new EventEmitter();
 
   selectedColor: string = '#000000';
   distanceThreshold: number = 50;
-
-  constructor(private colorService: ColorService,
-    private snackBar: MatSnackBar,
-    private zone: NgZone) {
-  }
   showSnack(msg: string): void {
     this.zone.run(() => {
       this.snackBar.open(msg, 'Close', { duration: 3000 });
