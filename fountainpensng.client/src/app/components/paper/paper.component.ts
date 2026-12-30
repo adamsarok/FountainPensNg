@@ -1,4 +1,4 @@
-import { Component, Input, NgZone, OnInit } from '@angular/core';
+import { Component, Input, NgZone, OnInit, inject } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -40,6 +40,15 @@ import { MessageBoxComponent } from '../message-box/message-box.component';
   styleUrl: './paper.component.css'
 })
 export class PaperComponent implements OnInit {
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+  private paperService = inject(PaperService);
+  private snackBar = inject(MatSnackBar);
+  private zone = inject(NgZone);
+  private route = inject(ActivatedRoute);
+  private r2 = inject(R2UploadService);
+  private dialog = inject(MatDialog);
+
   toUploadFile: File | null = null;
 
   @Input()
@@ -62,17 +71,6 @@ export class PaperComponent implements OnInit {
   paper$: Observable<Paper> | undefined;
   form: FormGroup = new FormGroup({});
   validationErrors: string[] | undefined;
-
-  constructor(
-    private fb: FormBuilder,
-    private router: Router,
-    private paperService: PaperService,
-    private snackBar: MatSnackBar,
-    private zone: NgZone,
-    private route: ActivatedRoute,
-    private r2: R2UploadService,
-    private dialog: MatDialog
-  ) { }
 
   showSnack(msg: string): void {
     this.zone.run(() => {

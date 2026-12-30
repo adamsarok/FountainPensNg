@@ -1,4 +1,4 @@
-import { Component, Input, NgZone, OnInit } from '@angular/core';
+import { Component, Input, NgZone, OnInit, inject } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -42,6 +42,15 @@ import { InkedUpForListDTO } from '../../../dtos/InkedUpDTO';
     styleUrl: './ink.component.css'
 })
 export class InkComponent implements OnInit {
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+  private inkService = inject(InkService);
+  private snackBar = inject(MatSnackBar);
+  private zone = inject(NgZone);
+  private route = inject(ActivatedRoute);
+  private r2 = inject(R2UploadService);
+  private dialog = inject(MatDialog);
+
   toUploadFile: File | null = null;
 
   @Input()
@@ -72,17 +81,6 @@ export class InkComponent implements OnInit {
   validationErrors: string[] | undefined;
   inkedUps: InkedUpForListDTO[] = [];
   inkedUpDisplayedColumns: string[] = ['inkedAt', 'matchRating', 'pen'];
-
-  constructor(
-    private fb: FormBuilder,
-    private router: Router,
-    private inkService: InkService,
-    private snackBar: MatSnackBar,
-    private zone: NgZone,
-    private route: ActivatedRoute,
-    private r2: R2UploadService,
-    private dialog: MatDialog,
-  ) {}
 
   showSnack(msg: string): void {
     this.zone.run(() => {

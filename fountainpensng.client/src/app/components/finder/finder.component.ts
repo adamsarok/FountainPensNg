@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit } from '@angular/core';
+import { Component, NgZone, OnInit, inject } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { SearchResult } from '../../../dtos/SearchResult';
 import { FinderService } from '../../services/finder.service';
@@ -17,16 +17,15 @@ import { MatInputModule } from '@angular/material/input';
     styleUrl: './finder.component.css'
 })
 export class FinderComponent implements OnInit {
+  private finderService = inject(FinderService);
+  private router = inject(Router);
+  private fb = inject(FormBuilder);
+  private snackBar = inject(MatSnackBar);
+  private zone = inject(NgZone);
+
   displayedColumns: string[] = ['searchResultType', 'maker', 'model', 'color', 'comment', 'rating'];
   dataSource: SearchResult[] = [];
   form: FormGroup = new FormGroup({});
-  constructor(private finderService: FinderService,
-    private router: Router,
-    private fb: FormBuilder,
-    private snackBar: MatSnackBar,
-    private zone: NgZone) {
-
-  }
 
   ngOnInit(): void {
     this.form = this.fb.group({

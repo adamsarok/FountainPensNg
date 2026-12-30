@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { Router } from '@angular/router';
@@ -20,6 +20,10 @@ import { ColorFilterComponent, ColorFilterEvent } from '../color-filter/color-fi
     styleUrl: './pen-list.component.css'
 })
 export class PenListComponent implements OnInit {
+  private penService = inject(PenService);
+  private router = inject(Router);
+  private comparer = inject(ComparerService);
+
   displayedColumns: string[] = [
     'maker',
     'modelName',
@@ -40,7 +44,6 @@ export class PenListComponent implements OnInit {
       },
     });
   }
-  constructor(private penService: PenService, private router: Router, private comparer: ComparerService) { }
   openPen(id: number) {
     this.router.navigate(['/pen/' + id]);
   }

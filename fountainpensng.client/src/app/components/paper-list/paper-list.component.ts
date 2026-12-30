@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { Paper } from '../../../dtos/Paper';
 import { PaperService } from '../../services/paper.service';
@@ -14,12 +14,12 @@ import { ComparerService } from '../../services/comparer.service';
   styleUrl: './paper-list.component.css'
 })
 export class PaperListComponent implements OnInit {
+  private paperService = inject(PaperService);
+  private router = inject(Router);
+  private comparer = inject(ComparerService);
+
   displayedColumns: string[] = ['maker', 'paperName', 'comment', 'rating'];
   dataSource = signal<Paper[]>([]);
-
-  constructor(private paperService: PaperService, private router: Router, private comparer: ComparerService) {
-
-  }
 
   ngOnInit(): void {
     this.paperService.getPapers().subscribe({

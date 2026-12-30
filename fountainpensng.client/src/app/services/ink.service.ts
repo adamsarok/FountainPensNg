@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Ink } from '../../dtos/Ink';
 import { InkForListDTO } from '../../dtos/InkForListDTO';
@@ -8,8 +8,8 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class InkService {
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) { }
 
   getInks(): Observable<InkForListDTO[]> {
     return this.http.get<InkForListDTO[]>('/api/inks/');

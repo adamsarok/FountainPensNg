@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { catchError, map, Observable, of } from 'rxjs';
 
 interface UploadResult {
@@ -11,8 +11,8 @@ interface UploadResult {
   providedIn: 'root',
 })
 export class R2UploadService {
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) { }
 
   uploadFile(file: File | null): Observable<UploadResult> {
     if (!file) return of({ errorMsg: 'File not selected' });
