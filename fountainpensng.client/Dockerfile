@@ -14,10 +14,9 @@
     # ----------------------------
     # run with nginx
     # ----------------------------
-    FROM nginx
+    FROM nginx/nginx-unprivileged:alpine
     
-    RUN rm /etc/nginx/conf.d/default.conf
-    COPY nginx.conf /etc/nginx/conf.d
+    COPY nginx.conf /etc/nginx/conf.d/default.conf
     COPY --from=build /app/dist/fountainpensng.client/browser /usr/share/nginx/html
     
-    EXPOSE 80
+    EXPOSE 8080

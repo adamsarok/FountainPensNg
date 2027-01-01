@@ -24,7 +24,7 @@ services:
     fountainpens-ng-cl:
         image: adamsarok/fountainpens-ng-cl
         ports:
-          - 4200:80
+          - 4200:8080
         restart: unless-stopped
 
     fountainpens-api:
